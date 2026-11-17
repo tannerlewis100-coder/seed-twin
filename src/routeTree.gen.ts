@@ -9,138 +9,48 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TermsRouteImport } from './routes/terms'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SignupRouteImport } from './routes/signup'
-import { Route as SignUpRouteImport } from './routes/sign-up'
-import { Route as SignInRouteImport } from './routes/sign-in'
-import { Route as ShopRouteImport } from './routes/shop'
-import { Route as ShippingPolicyRouteImport } from './routes/shipping-policy'
-import { Route as ReportAConcernRouteImport } from './routes/report-a-concern'
-import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as OrderStatusRouteImport } from './routes/order-status'
-import { Route as McpRouteImport } from './routes/mcp'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as FaqRouteImport } from './routes/faq'
-import { Route as DisclaimerRouteImport } from './routes/disclaimer'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CoaLibraryRouteImport } from './routes/coa-library'
-import { Route as CheckoutRouteImport } from './routes/checkout'
-import { Route as AccountRouteImport } from './routes/account'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as CoaLibraryRouteImport } from './routes/coa-library'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as McpRouteImport } from './routes/mcp'
+import { Route as OrderStatusRouteImport } from './routes/order-status'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
+import { Route as ReportAConcernRouteImport } from './routes/report-a-concern'
+import { Route as ShippingPolicyRouteImport } from './routes/shipping-policy'
+import { Route as ShopRouteImport } from './routes/shop'
+import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as SignUpRouteImport } from './routes/sign-up'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as AccountOrdersRouteImport } from './routes/account.orders'
+import { Route as ApiCoasDotjsonRouteImport } from './routes/api/coas[.]json'
+import { Route as OrderConfirmationOrderIdRouteImport } from './routes/order-confirmation.$orderId'
+import { Route as OrderPayOrderIdRouteImport } from './routes/order-pay.$orderId'
+import { Route as OrderReceivedOrderIdRouteImport } from './routes/order-received.$orderId'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
 import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
-import { Route as OrderReceivedOrderIdRouteImport } from './routes/order-received.$orderId'
-import { Route as OrderPayOrderIdRouteImport } from './routes/order-pay.$orderId'
-import { Route as OrderConfirmationOrderIdRouteImport } from './routes/order-confirmation.$orderId'
-import { Route as ApiCoasDotjsonRouteImport } from './routes/api/coas[.]json'
-import { Route as AccountOrdersRouteImport } from './routes/account.orders'
-import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
-import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
-import { Route as ApiPublicWooStoreRouteImport } from './routes/api/public/woo-store'
-import { Route as ApiPublicWooCreateOrderRouteImport } from './routes/api/public/woo-create-order'
-import { Route as ApiPublicOtpVerifyRouteImport } from './routes/api/public/otp-verify'
-import { Route as ApiPublicOtpStartRouteImport } from './routes/api/public/otp-start'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
-import { Route as ApiPublicAttestlyVerifyIntentRouteImport } from './routes/api/public/attestly.verify-intent'
-import { Route as ApiPublicAttestlyCreateIntentRouteImport } from './routes/api/public/attestly.create-intent'
+import { Route as ApiPublicOtpStartRouteImport } from './routes/api/public/otp-start'
+import { Route as ApiPublicOtpVerifyRouteImport } from './routes/api/public/otp-verify'
+import { Route as ApiPublicWooCreateOrderRouteImport } from './routes/api/public/woo-create-order'
+import { Route as ApiPublicWooStoreRouteImport } from './routes/api/public/woo-store'
 import { Route as ApiPublicAttestlyConfigRouteImport } from './routes/api/public/attestly.config'
+import { Route as ApiPublicAttestlyCreateIntentRouteImport } from './routes/api/public/attestly.create-intent'
+import { Route as ApiPublicAttestlyVerifyIntentRouteImport } from './routes/api/public/attestly.verify-intent'
 
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SignUpRoute = SignUpRouteImport.update({
-  id: '/sign-up',
-  path: '/sign-up',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SignInRoute = SignInRouteImport.update({
-  id: '/sign-in',
-  path: '/sign-in',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ShopRoute = ShopRouteImport.update({
-  id: '/shop',
-  path: '/shop',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ShippingPolicyRoute = ShippingPolicyRouteImport.update({
-  id: '/shipping-policy',
-  path: '/shipping-policy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReportAConcernRoute = ReportAConcernRouteImport.update({
-  id: '/report-a-concern',
-  path: '/report-a-concern',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RefundPolicyRoute = RefundPolicyRouteImport.update({
-  id: '/refund-policy',
-  path: '/refund-policy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OrderStatusRoute = OrderStatusRouteImport.update({
-  id: '/order-status',
-  path: '/order-status',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const McpRoute = McpRouteImport.update({
-  id: '/mcp',
-  path: '/mcp',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FaqRoute = FaqRouteImport.update({
-  id: '/faq',
-  path: '/faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DisclaimerRoute = DisclaimerRouteImport.update({
-  id: '/disclaimer',
-  path: '/disclaimer',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CoaLibraryRoute = CoaLibraryRouteImport.update({
-  id: '/coa-library',
-  path: '/coa-library',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CheckoutRoute = CheckoutRouteImport.update({
-  id: '/checkout',
-  path: '/checkout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountRoute = AccountRouteImport.update({
-  id: '/account',
-  path: '/account',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -148,9 +58,137 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoaLibraryRoute = CoaLibraryRouteImport.update({
+  id: '/coa-library',
+  path: '/coa-library',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderStatusRoute = OrderStatusRouteImport.update({
+  id: '/order-status',
+  path: '/order-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundPolicyRoute = RefundPolicyRouteImport.update({
+  id: '/refund-policy',
+  path: '/refund-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportAConcernRoute = ReportAConcernRouteImport.update({
+  id: '/report-a-concern',
+  path: '/report-a-concern',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShippingPolicyRoute = ShippingPolicyRouteImport.update({
+  id: '/shipping-policy',
+  path: '/shipping-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignInRoute = SignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignUpRoute = SignUpRouteImport.update({
+  id: '/sign-up',
+  path: '/sign-up',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Char91DotmcpChar93ListToolsRoute =
+  Char91DotmcpChar93ListToolsRouteImport.update({
+    id: '/.mcp/list-tools',
+    path: '/.mcp/list-tools',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AccountOrdersRoute = AccountOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => AccountRoute,
+} as any)
+const ApiCoasDotjsonRoute = ApiCoasDotjsonRouteImport.update({
+  id: '/api/coas.json',
+  path: '/api/coas.json',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderConfirmationOrderIdRoute =
+  OrderConfirmationOrderIdRouteImport.update({
+    id: '/order-confirmation/$orderId',
+    path: '/order-confirmation/$orderId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const OrderPayOrderIdRoute = OrderPayOrderIdRouteImport.update({
+  id: '/order-pay/$orderId',
+  path: '/order-pay/$orderId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderReceivedOrderIdRoute = OrderReceivedOrderIdRouteImport.update({
+  id: '/order-received/$orderId',
+  path: '/order-received/$orderId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShopIndexRoute = ShopIndexRouteImport.update({
@@ -163,52 +201,15 @@ const ShopSlugRoute = ShopSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ShopRoute,
 } as any)
-const OrderReceivedOrderIdRoute = OrderReceivedOrderIdRouteImport.update({
-  id: '/order-received/$orderId',
-  path: '/order-received/$orderId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OrderPayOrderIdRoute = OrderPayOrderIdRouteImport.update({
-  id: '/order-pay/$orderId',
-  path: '/order-pay/$orderId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OrderConfirmationOrderIdRoute =
-  OrderConfirmationOrderIdRouteImport.update({
-    id: '/order-confirmation/$orderId',
-    path: '/order-confirmation/$orderId',
+const Char91DotmcpChar93InvokeToolToolRoute =
+  Char91DotmcpChar93InvokeToolToolRouteImport.update({
+    id: '/.mcp/invoke-tool/$tool',
+    path: '/.mcp/invoke-tool/$tool',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiCoasDotjsonRoute = ApiCoasDotjsonRouteImport.update({
-  id: '/api/coas.json',
-  path: '/api/coas.json',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountOrdersRoute = AccountOrdersRouteImport.update({
-  id: '/orders',
-  path: '/orders',
-  getParentRoute: () => AccountRoute,
-} as any)
-const Char91DotwellKnownChar93OauthProtectedResourceRoute =
-  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
-    id: '/.well-known/oauth-protected-resource',
-    path: '/.well-known/oauth-protected-resource',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const Char91DotmcpChar93ListToolsRoute =
-  Char91DotmcpChar93ListToolsRouteImport.update({
-    id: '/.mcp/list-tools',
-    path: '/.mcp/list-tools',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicWooStoreRoute = ApiPublicWooStoreRouteImport.update({
-  id: '/api/public/woo-store',
-  path: '/api/public/woo-store',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPublicWooCreateOrderRoute = ApiPublicWooCreateOrderRouteImport.update({
-  id: '/api/public/woo-create-order',
-  path: '/api/public/woo-create-order',
+const ApiPublicOtpStartRoute = ApiPublicOtpStartRouteImport.update({
+  id: '/api/public/otp-start',
+  path: '/api/public/otp-start',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicOtpVerifyRoute = ApiPublicOtpVerifyRouteImport.update({
@@ -216,15 +217,25 @@ const ApiPublicOtpVerifyRoute = ApiPublicOtpVerifyRouteImport.update({
   path: '/api/public/otp-verify',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicOtpStartRoute = ApiPublicOtpStartRouteImport.update({
-  id: '/api/public/otp-start',
-  path: '/api/public/otp-start',
+const ApiPublicWooCreateOrderRoute = ApiPublicWooCreateOrderRouteImport.update({
+  id: '/api/public/woo-create-order',
+  path: '/api/public/woo-create-order',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Char91DotmcpChar93InvokeToolToolRoute =
-  Char91DotmcpChar93InvokeToolToolRouteImport.update({
-    id: '/.mcp/invoke-tool/$tool',
-    path: '/.mcp/invoke-tool/$tool',
+const ApiPublicWooStoreRoute = ApiPublicWooStoreRouteImport.update({
+  id: '/api/public/woo-store',
+  path: '/api/public/woo-store',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAttestlyConfigRoute = ApiPublicAttestlyConfigRouteImport.update({
+  id: '/api/public/attestly/config',
+  path: '/api/public/attestly/config',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAttestlyCreateIntentRoute =
+  ApiPublicAttestlyCreateIntentRouteImport.update({
+    id: '/api/public/attestly/create-intent',
+    path: '/api/public/attestly/create-intent',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiPublicAttestlyVerifyIntentRoute =
@@ -233,17 +244,6 @@ const ApiPublicAttestlyVerifyIntentRoute =
     path: '/api/public/attestly/verify-intent',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiPublicAttestlyCreateIntentRoute =
-  ApiPublicAttestlyCreateIntentRouteImport.update({
-    id: '/api/public/attestly/create-intent',
-    path: '/api/public/attestly/create-intent',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicAttestlyConfigRoute = ApiPublicAttestlyConfigRouteImport.update({
-  id: '/api/public/attestly/config',
-  path: '/api/public/attestly/config',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -527,137 +527,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sign-up': {
-      id: '/sign-up'
-      path: '/sign-up'
-      fullPath: '/sign-up'
-      preLoaderRoute: typeof SignUpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sign-in': {
-      id: '/sign-in'
-      path: '/sign-in'
-      fullPath: '/sign-in'
-      preLoaderRoute: typeof SignInRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/shop': {
-      id: '/shop'
-      path: '/shop'
-      fullPath: '/shop'
-      preLoaderRoute: typeof ShopRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/shipping-policy': {
-      id: '/shipping-policy'
-      path: '/shipping-policy'
-      fullPath: '/shipping-policy'
-      preLoaderRoute: typeof ShippingPolicyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/report-a-concern': {
-      id: '/report-a-concern'
-      path: '/report-a-concern'
-      fullPath: '/report-a-concern'
-      preLoaderRoute: typeof ReportAConcernRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/refund-policy': {
-      id: '/refund-policy'
-      path: '/refund-policy'
-      fullPath: '/refund-policy'
-      preLoaderRoute: typeof RefundPolicyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/order-status': {
-      id: '/order-status'
-      path: '/order-status'
-      fullPath: '/order-status'
-      preLoaderRoute: typeof OrderStatusRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mcp': {
-      id: '/mcp'
-      path: '/mcp'
-      fullPath: '/mcp'
-      preLoaderRoute: typeof McpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/faq': {
-      id: '/faq'
-      path: '/faq'
-      fullPath: '/faq'
-      preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/disclaimer': {
-      id: '/disclaimer'
-      path: '/disclaimer'
-      fullPath: '/disclaimer'
-      preLoaderRoute: typeof DisclaimerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/coa-library': {
-      id: '/coa-library'
-      path: '/coa-library'
-      fullPath: '/coa-library'
-      preLoaderRoute: typeof CoaLibraryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/checkout': {
-      id: '/checkout'
-      path: '/checkout'
-      fullPath: '/checkout'
-      preLoaderRoute: typeof CheckoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/account': {
-      id: '/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof AccountRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -667,11 +541,186 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/coa-library': {
+      id: '/coa-library'
+      path: '/coa-library'
+      fullPath: '/coa-library'
+      preLoaderRoute: typeof CoaLibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-status': {
+      id: '/order-status'
+      path: '/order-status'
+      fullPath: '/order-status'
+      preLoaderRoute: typeof OrderStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund-policy': {
+      id: '/refund-policy'
+      path: '/refund-policy'
+      fullPath: '/refund-policy'
+      preLoaderRoute: typeof RefundPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/report-a-concern': {
+      id: '/report-a-concern'
+      path: '/report-a-concern'
+      fullPath: '/report-a-concern'
+      preLoaderRoute: typeof ReportAConcernRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shipping-policy': {
+      id: '/shipping-policy'
+      path: '/shipping-policy'
+      fullPath: '/shipping-policy'
+      preLoaderRoute: typeof ShippingPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-in': {
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-up': {
+      id: '/sign-up'
+      path: '/sign-up'
+      fullPath: '/sign-up'
+      preLoaderRoute: typeof SignUpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.mcp/list-tools': {
+      id: '/.mcp/list-tools'
+      path: '/.mcp/list-tools'
+      fullPath: '/.mcp/list-tools'
+      preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account/orders': {
+      id: '/account/orders'
+      path: '/orders'
+      fullPath: '/account/orders'
+      preLoaderRoute: typeof AccountOrdersRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/api/coas.json': {
+      id: '/api/coas.json'
+      path: '/api/coas.json'
+      fullPath: '/api/coas.json'
+      preLoaderRoute: typeof ApiCoasDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-confirmation/$orderId': {
+      id: '/order-confirmation/$orderId'
+      path: '/order-confirmation/$orderId'
+      fullPath: '/order-confirmation/$orderId'
+      preLoaderRoute: typeof OrderConfirmationOrderIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-pay/$orderId': {
+      id: '/order-pay/$orderId'
+      path: '/order-pay/$orderId'
+      fullPath: '/order-pay/$orderId'
+      preLoaderRoute: typeof OrderPayOrderIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-received/$orderId': {
+      id: '/order-received/$orderId'
+      path: '/order-received/$orderId'
+      fullPath: '/order-received/$orderId'
+      preLoaderRoute: typeof OrderReceivedOrderIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shop/': {
@@ -688,74 +737,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopSlugRouteImport
       parentRoute: typeof ShopRoute
     }
-    '/order-received/$orderId': {
-      id: '/order-received/$orderId'
-      path: '/order-received/$orderId'
-      fullPath: '/order-received/$orderId'
-      preLoaderRoute: typeof OrderReceivedOrderIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/order-pay/$orderId': {
-      id: '/order-pay/$orderId'
-      path: '/order-pay/$orderId'
-      fullPath: '/order-pay/$orderId'
-      preLoaderRoute: typeof OrderPayOrderIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/order-confirmation/$orderId': {
-      id: '/order-confirmation/$orderId'
-      path: '/order-confirmation/$orderId'
-      fullPath: '/order-confirmation/$orderId'
-      preLoaderRoute: typeof OrderConfirmationOrderIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/coas.json': {
-      id: '/api/coas.json'
-      path: '/api/coas.json'
-      fullPath: '/api/coas.json'
-      preLoaderRoute: typeof ApiCoasDotjsonRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/account/orders': {
-      id: '/account/orders'
-      path: '/orders'
-      fullPath: '/account/orders'
-      preLoaderRoute: typeof AccountOrdersRouteImport
-      parentRoute: typeof AccountRoute
-    }
-    '/.well-known/oauth-protected-resource': {
-      id: '/.well-known/oauth-protected-resource'
-      path: '/.well-known/oauth-protected-resource'
-      fullPath: '/.well-known/oauth-protected-resource'
-      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/.mcp/list-tools': {
-      id: '/.mcp/list-tools'
-      path: '/.mcp/list-tools'
-      fullPath: '/.mcp/list-tools'
-      preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/woo-store': {
-      id: '/api/public/woo-store'
-      path: '/api/public/woo-store'
-      fullPath: '/api/public/woo-store'
-      preLoaderRoute: typeof ApiPublicWooStoreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/woo-create-order': {
-      id: '/api/public/woo-create-order'
-      path: '/api/public/woo-create-order'
-      fullPath: '/api/public/woo-create-order'
-      preLoaderRoute: typeof ApiPublicWooCreateOrderRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/otp-verify': {
-      id: '/api/public/otp-verify'
-      path: '/api/public/otp-verify'
-      fullPath: '/api/public/otp-verify'
-      preLoaderRoute: typeof ApiPublicOtpVerifyRouteImport
+    '/.mcp/invoke-tool/$tool': {
+      id: '/.mcp/invoke-tool/$tool'
+      path: '/.mcp/invoke-tool/$tool'
+      fullPath: '/.mcp/invoke-tool/$tool'
+      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/otp-start': {
@@ -765,18 +751,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicOtpStartRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.mcp/invoke-tool/$tool': {
-      id: '/.mcp/invoke-tool/$tool'
-      path: '/.mcp/invoke-tool/$tool'
-      fullPath: '/.mcp/invoke-tool/$tool'
-      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
+    '/api/public/otp-verify': {
+      id: '/api/public/otp-verify'
+      path: '/api/public/otp-verify'
+      fullPath: '/api/public/otp-verify'
+      preLoaderRoute: typeof ApiPublicOtpVerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/attestly/verify-intent': {
-      id: '/api/public/attestly/verify-intent'
-      path: '/api/public/attestly/verify-intent'
-      fullPath: '/api/public/attestly/verify-intent'
-      preLoaderRoute: typeof ApiPublicAttestlyVerifyIntentRouteImport
+    '/api/public/woo-create-order': {
+      id: '/api/public/woo-create-order'
+      path: '/api/public/woo-create-order'
+      fullPath: '/api/public/woo-create-order'
+      preLoaderRoute: typeof ApiPublicWooCreateOrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/woo-store': {
+      id: '/api/public/woo-store'
+      path: '/api/public/woo-store'
+      fullPath: '/api/public/woo-store'
+      preLoaderRoute: typeof ApiPublicWooStoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/attestly/config': {
+      id: '/api/public/attestly/config'
+      path: '/api/public/attestly/config'
+      fullPath: '/api/public/attestly/config'
+      preLoaderRoute: typeof ApiPublicAttestlyConfigRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/attestly/create-intent': {
@@ -786,11 +786,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAttestlyCreateIntentRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/attestly/config': {
-      id: '/api/public/attestly/config'
-      path: '/api/public/attestly/config'
-      fullPath: '/api/public/attestly/config'
-      preLoaderRoute: typeof ApiPublicAttestlyConfigRouteImport
+    '/api/public/attestly/verify-intent': {
+      id: '/api/public/attestly/verify-intent'
+      path: '/api/public/attestly/verify-intent'
+      fullPath: '/api/public/attestly/verify-intent'
+      preLoaderRoute: typeof ApiPublicAttestlyVerifyIntentRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

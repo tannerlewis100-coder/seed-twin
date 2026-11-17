@@ -5,6 +5,8 @@ import { Minus, Plus, Trash2, ShoppingBag, X } from "lucide-react";
 import { useState } from "react";
 import { applyCoupon, removeCoupon } from "@/lib/woo";
 import { FreeShippingProgress } from "@/components/FreeShippingProgress";
+import { MAINTENANCE_ACTIVE } from "@/lib/maintenance";
+import { Button } from "@/components/ui/button";
 
 const FREE_SHIPPING_THRESHOLD = 150;
 const CRYPTO_COUPON = "CRYPTO5";
@@ -60,7 +62,7 @@ export function CartDrawer() {
   }
 
   function onCheckout() {
-    if (!items.length) return;
+    if (MAINTENANCE_ACTIVE || !items.length) return;
     try {
       sessionStorage.removeItem("clarum_checkout_verified_email");
     } catch {
@@ -241,14 +243,14 @@ export function CartDrawer() {
                 ? "✓ Free shipping unlocked"
                 : `You're $${remaining.toFixed(2)} away from free shipping`}
             </div>
-            <button
+            <Button
               type="button"
               onClick={onCheckout}
-              disabled={loading}
+              disabled={MAINTENANCE_ACTIVE || loading}
               className="w-full rounded-full bg-brand-gold text-brand-forest font-semibold py-3.5 hover:bg-brand-gold/90 transition-colors disabled:opacity-60"
             >
-              {loading ? "Updating…" : "Checkout"}
-            </button>
+              {MAINTENANCE_ACTIVE ? "Checkout unavailable" : loading ? "Updating…" : "Checkout"}
+            </Button>
             <p className="text-[11px] text-foreground/40 text-center">
               For in vitro laboratory research only. Not for human or veterinary use.
             </p>

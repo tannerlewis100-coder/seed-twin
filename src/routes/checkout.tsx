@@ -25,6 +25,7 @@ import {
   type StripePaymentHandler,
 } from "@/components/StripeAttestlyPanel";
 import { suggestEmailCorrection } from "@/lib/emailTypo";
+import { MAINTENANCE_ACTIVE, MAINTENANCE_MESSAGE } from "@/lib/maintenance";
 
 const OTP_VERIFIED_KEY = "clarum_checkout_verified_email";
 const OTP_VERIFIED_PHONE_KEY = "clarum_checkout_verified_phone";
@@ -39,17 +40,36 @@ const ALLOWED_GATEWAYS = [
 
 
 export const Route = createFileRoute("/checkout")({
-  component: CheckoutPage,
+  component: CheckoutView,
   head: () => ({
     meta: [
       { title: "Checkout | CLARUM" },
       { name: "description", content: "Complete your research peptide order securely." },
+      { property: "og:title", content: "Checkout | CLARUM" },
+      { property: "og:description", content: "Complete your research peptide order securely." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),
 });
 
 type AddressForm = WooAddress;
+
+function CheckoutView() {
+  if (!MAINTENANCE_ACTIVE) return <CheckoutPage />;
+  return (
+    <>
+      <SiteHeader />
+      <main className="mx-auto max-w-3xl px-6 py-24 text-center">
+        <h1 className="font-display text-3xl text-foreground">Checkout temporarily unavailable</h1>
+        <p className="mt-4 text-muted-foreground">{MAINTENANCE_MESSAGE}</p>
+        <Link to="/shop" className="mt-8 inline-block text-primary underline underline-offset-4">Back to shop</Link>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
 
 const EMPTY_ADDRESS: AddressForm = {
   first_name: "",

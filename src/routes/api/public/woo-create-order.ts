@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { MAINTENANCE_ACTIVE, maintenanceResponse } from "@/lib/maintenance";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -55,6 +56,7 @@ export const Route = createFileRoute("/api/public/woo-create-order")({
     handlers: {
       OPTIONS: async () => new Response(null, { status: 204, headers: CORS }),
       POST: async ({ request }) => {
+        if (MAINTENANCE_ACTIVE) return maintenanceResponse(CORS);
         const auth = authHeader();
         if (!auth) return json({ error: "WooCommerce REST credentials not configured" }, 500);
 

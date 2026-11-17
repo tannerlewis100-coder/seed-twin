@@ -6,6 +6,7 @@ import { CartProvider } from "@/lib/cart";
 import { CartDrawer } from "@/components/CartDrawer";
 import { ClarumAuthProvider } from "@/lib/clarum-auth";
 import { CollectEmailDialog } from "@/components/CollectEmailDialog";
+import { MAINTENANCE_ACTIVE, MAINTENANCE_MESSAGE } from "@/lib/maintenance";
 
 import appCss from "../styles.css?url";
 
@@ -123,6 +124,11 @@ function RootComponent() {
     <ClarumAuthProvider>
       <CartProvider>
         <AgeGate />
+        {MAINTENANCE_ACTIVE && (
+          <div role="status" className="bg-primary text-primary-foreground px-4 py-3 text-center text-sm font-semibold">
+            {MAINTENANCE_MESSAGE}
+          </div>
+        )}
         <Outlet />
         <PromoPopup />
         <CartDrawer />

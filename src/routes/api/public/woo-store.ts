@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { MAINTENANCE_ACTIVE, isCheckoutPath, maintenanceResponse } from "@/lib/maintenance";
 
 const WOO_BASE = "https://admin.clarumpeptides.com/wp-json/wc/store/v1";
 const WP_JSON_BASE = "https://admin.clarumpeptides.com/wp-json";
@@ -27,6 +28,9 @@ async function proxyToWoo(request: Request) {
     ? new URL(`${WP_JSON_BASE}${path}`)
     : new URL(`${WOO_BASE}${path}`);
   const headers = new Headers();
+  if (MAINTENANCE_ACTIVE && isCheckoutPath(target.pathname)) {
+    return maintenanceResponse();
+  }
 
   const accept = request.headers.get("accept");
   if (accept) headers.set("Accept", accept);

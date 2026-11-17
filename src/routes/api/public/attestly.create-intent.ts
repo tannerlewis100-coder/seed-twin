@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { MAINTENANCE_ACTIVE, maintenanceResponse } from "@/lib/maintenance";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/api/public/attestly/create-intent")({
     handlers: {
       OPTIONS: async () => new Response(null, { status: 204, headers: CORS }),
       POST: async ({ request }) => {
+        if (MAINTENANCE_ACTIVE) return maintenanceResponse(CORS);
         const apiKey = process.env.ATTESTLY_API_KEY;
         const hub = process.env.ATTESTLY_HUB;
         const ck = process.env.WC_CONSUMER_KEY;
