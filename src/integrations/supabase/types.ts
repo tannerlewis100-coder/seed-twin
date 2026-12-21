@@ -24,6 +24,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -52,6 +53,7 @@ export type Database = {
           phone: string | null
           source: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
