@@ -45,6 +45,7 @@ import { peptides, featuredPeptides } from "@/data/peptides";
 import { vialImageFor } from "@/lib/vialImages";
 import { displayProductName } from "@/lib/productNames";
 import { CardVial } from "@/components/StartingPriceLabel";
+import { MAINTENANCE_ACTIVE } from "@/lib/maintenance";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -633,6 +634,25 @@ function ScanTheVial() {
 
 
 function Index() {
+  if (MAINTENANCE_ACTIVE) {
+    return (
+      <main
+        aria-labelledby="maintenance-title"
+        className="fixed inset-0 z-[1000] flex min-h-dvh items-center justify-center overflow-y-auto bg-background px-6 py-12 text-center text-foreground"
+      >
+        <div className="w-full max-w-xl">
+          <p className="mb-8 text-sm font-semibold tracking-[0.3em] text-primary">CLARUM</p>
+          <h1 id="maintenance-title" className="text-4xl font-semibold tracking-tight sm:text-5xl">
+            Currently in maintenance
+          </h1>
+          <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            We’re making updates to the site. Checkout is temporarily unavailable. Please check back later.
+          </p>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <AnnouncementBar />
