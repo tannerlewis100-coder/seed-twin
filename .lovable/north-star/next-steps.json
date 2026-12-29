@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "run_id": "01a2c2c1-d913-7e57-96d5-739983bdafb8",
+  "refreshed_at": "2026-12-29T17:05:14.40511172Z",
+  "nudged_at": "2026-12-29T16:42:22.483Z",
+  "title": "Next steps to researchers receiving their orders",
+  "period": "Dec 22 to Dec 29, 2026",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-29",
+    "visits": 14
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "run-deep-security-scan",
+      "lane": "launch",
+      "title": "Run a deep security scan before checkout reopens",
+      "status": "open",
+      "problem": "No one has checked that customers' accounts and orders stay private",
+      "cause": "The store signs customers in and keeps their order details, and no deep security scan has ever run on it.",
+      "kind": "change",
+      "source": "security-scan",
+      "cta": "Run a security scan",
+      "change": "Scan the whole store, so customers' accounts and orders stay private once checkout reopens.",
+      "message": "Run a deep security scan of my store. It signs customers in and keeps their orders, and no scan has ever run. Keep checkout closed. This is step run-deep-security-scan in .lovable/north-star/next-steps.json.",
+      "surface": "builder",
+      "context": "Last deep security scan: never. The app has sign-in with one-time codes, an account orders page, a guest order status lookup and a server route that passes store requests through to the shop backend. Checkout is closed on purpose by the shared maintenance switch (owner's choice); the scan must not reopen it. Visits in the last 7 days: 14, all direct, 1 more automated left out."
+    },
+    {
+      "id": "check-store-for-bugs",
+      "lane": "launch",
+      "title": "Check the store for bugs",
+      "status": "open",
+      "problem": "The store hasn't had a bug check yet",
+      "cause": "No bug check has run so far. A check looks through the store and lists what is broken, so you can pick what to fix.",
+      "kind": "change",
+      "source": "qa-review",
+      "cta": "Check for bugs",
+      "change": "Look through the whole store for bugs, so you can fix what matters before orders resume.",
+      "message": "Check my store for bugs and list what's broken so I can pick what to fix. No bug check has run yet. This is step check-store-for-bugs in .lovable/north-star/next-steps.json.",
+      "surface": "builder",
+      "context": "QA review never ran; due; 562 files in the project. Use the check-for-bugs skill. Checkout stays closed by the maintenance switch on purpose; the check lists bugs and changes nothing."
+    }
+  ]
+}
